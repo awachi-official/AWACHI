@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>አዋጪ | Awachi Auctions & Bidding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0d2b52;
+      --gold: #c89b3c;
+      --bg: #f7f8fa;
+      --white: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --telegram: #229ED9;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+
+    /* Header */
+    header {
+      background: var(--white);
+      border-bottom: 2px solid #eef0f4;
+      padding: 14px 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title span {
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-top: 2px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Telegram Button */
+    .tg-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: var(--telegram);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(34, 158, 217, 0.25);
+    }
+
+    /* Search Box */
+    .search-box {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 16px 13px 42px;
+      border: 1.5px solid #dce1eb;
+      border-radius: 12px;
+      font-size: 15px;
+      background: var(--white);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--navy);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    /* Cards Grid */
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(13, 43, 82, 0.07);
+      border: 1px solid #ebedf2;
+      cursor: pointer;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      background: #e5e7eb;
+      display: block;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .status-badge {
+      background: #e6f4ea;
+      color: #137333;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .status-badge.closed {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .countdown-badge {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .item-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .item-price {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .card-btn {
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 30px 10px;
+      font-size: 15px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 200;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--white);
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px 20px 0 0;
+      padding: 20px 18px 30px;
+      position: relative;
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: #f3f4f6;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 20px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      background: #e5e7eb;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .payment-box {
+      background: #f8f9fb;
+      border: 1px solid #e2e6ef;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .payment-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .pay-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--white);
+      border: 1.5px solid #dce1eb;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .pay-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .copy-tag {
+      font-size: 12px;
+      background: #eef2ff;
+      color: var(--navy);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .receipt-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--gold);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px;
+      border-radius: 12px;
+      margin-top: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-wrap">
+      <!-- የአዋጪ ሎጎህን logo.png ብለህ ስትጭን እዚህ በራሱ ይታያል -->
+      <img src="logo.png" alt="Awachi Logo" class="brand-logo" onerror="this.style.display='none'" />
+      <div>
+        <div class="brand-title">አዋጪ <span>|</span> Awachi</div>
+        <div class="brand-sub">AUCTIONS & BIDDING</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="https://t.me/awachi_official" target="_blank" class="tg-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+      </svg>
+      በቴሌግራም ይቀላቀሉ (Join with Telegram)
+    </a>
+
+    <!-- የፍለጋ ሳጥን -->
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="እቃ ይፈልጉ... (ምሳሌ፦ ፍሪጅ, iPhone, ላፕቶፕ)" oninput="renderItems()" />
+    </div>
+
+    <h2 class="section-title">ለጨረታ የቀረቡ እቃዎች</h2>
+    <div id="itemsGrid" class="items-grid"></div>
+  </main>
+
+  <!-- Item Details & Payment Modal -->
+  <div id="itemModal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="close-btn" onclick="forceClose()">&times;</button>
+      <img id="modalImg" class="modal-img" src="" alt="Product" />
+      <div class="card-top">
+        <span id="modalStatus" class="status-badge"></span>
+        <span id="modalTimer" class="countdown-badge"></span>
+      </div>
+      <h3 id="modalTitle" class="item-title"></h3>
+      <div id="modalPrice" class="item-price"></div>
+      <p id="modalDesc" class="modal-desc"></p>
+
+      <div class="payment-box">
+        <div class="payment-title">ክፍያወትን በዚ ይክፈሉ</div>
+
+        <div class="pay-item" onclick="copyText('1000725706441', 'የንግድ ባንክ አካውንት ኮፒ ሆኗል!')">
+          <div class="pay-left">
+            <span>🏛️</span>
+            <span>የንግድ ባንክ: 1000725706441</span>
+          </div>
+          <span class="copy-tag">Copy</span>
+        </div>
+
+        <div class="pay-item" onclick="copyText('0901725623', 'የቴሌብር ቁጥር ኮፒ ሆኗል!')">
+          <div class="pay-left">
+            <span>📱</span>
+            <span>ቴሌብር: 0901725623</span>
+          </div>
+          <span class="copy-tag">Copy</span>
+        </div>
+      </div>
+
+      <a href="https://t.me/awachi_official" target="_blank" class="receipt-btn">
+        📸 ክፍያ ፈጽመው ደረሰኝ በቴሌግራም ይላኩ
+      </a>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ========================================================
+    // የጨረታ እቃዎች ዝርዝር (የራስህን ፎቶ ስትጭን image የሚለውን ቀይረው)
+    // ========================================================
+    const items = [
+      {
+        name: "ፍሪጅ",
+        price: "በ 100 ብር ጀምሮ ይጫረቱ",
+        description: "ዘመናዊ ፍሪጅ — በ100 ብር ብቻ ጨረታውን ይጀምሩ።",
+        image: "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600&q=80",
+        endTime: "2026-12-12T23:59:59"
+      },
+      {
+        name: "እስቶቩ (ምግብ ማብሰያ)",
+        price: "በ 59 ብር ብቻ",
+        description: "ዘመናዊ የምግብ ማብሰያ እስቶቩ — በ59 ብር ብቻ ይጫረቱ።",
+        image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600&q=80",
+        endTime: "2026-12-12T23:59:59"
+      },
+      {
+        name: "HP ዘመናዊ ላፕቶፕ",
+        price: "በ 150 ብር ብቻ",
+        description: "HP ዘመናዊ ላፕቶፕ — በ150 ብር ብቻ ይጫረቱ።",
+        image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&q=80",
+        endTime: "2026-12-13T23:59:59"
+      },
+      {
+        name: "ሳይክል",
+        price: "በ 150 ብር ብቻ",
+        description: "ጠንካራ እና ዘመናዊ ሳይክል — በ150 ብር ብቻ ይጫረቱ።",
+        image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=600&q=80",
+        endTime: "2026-12-13T23:59:59"
+      },
+      {
+        name: "ልብስ ማጠቢያ",
+        price: "በ 70 ብር",
+        description: "ዘመናዊ የልብስ ማጠቢያ ማሽን — በ70 ብር ብቻ ይጫረቱ።",
+        image: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600&q=80",
+        endTime: "2026-12-14T23:59:59"
+      },
+      {
+        name: "iPhone 17 Pro Max",
+        price: "በ 250 ብር ብቻ",
+        description: "አዲሱ iPhone 17 Pro Max — በ250 ብር ብቻ ይጫረቱ።",
+        image: "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=600&q=80",
+        endTime: "2026-12-15T23:59:59"
+      },
+      {
+        name: "ጂፓስ (Geepas)",
+        price: "በ 55 ብር ብቻ",
+        description: "ኦሪጅናል ጂፓስ — በ55 ብር ብቻ ይጫረቱ።",
+        image: "https://images.unsplash.com/photo-1585515320310-259814833e62?w=600&q=80",
+        endTime: "2026-12-14T23:59:59"
+      },
+      {
+        name: "Samsung Smart TV",
+        price: "በ 200 ብር ብቻ",
+        description: "Samsung Smart TV — በ200 ብር ብቻ ይጫረቱ።",
+        image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600&q=80",
+        endTime: "2026-12-15T23:59:59"
+      },
+      {
+        name: "የግድግዳ ሰዓት",
+        price: "በ 60 ብር ብቻ",
+        description: "ውብ እና ዘመናዊ የግድግዳ ሰዓት — በ60 ብር ብቻ ይጫረቱ።",
+        image: "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=600&q=80",
+        endTime: "2026-12-14T23:59:59"
+      },
+      {
+        name: "ኤርፓድ (AirPods)",
+        price: "በ 40 ብር ብቻ",
+        description: "ጥራት ያለው ኤርፓድ — በ40 ብር ብቻ ይጫረቱ።",
+        image: "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=600&q=80",
+        endTime: "2026-12-13T23:59:59"
+      },
+      {
+        name: "iPhone 16 Pro Max",
+        price: "በ 150 ብር ብቻ",
+        description: "iPhone 16 Pro Max — በ150 ብር ብቻ ይጫረቱ።",
+        image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=80",
+        endTime: "2026-12-15T23:59:59"
+      },
+      {
+        name: "Samsung Ultra",
+        price: "በ 180 ብር ብቻ",
+        description: "Samsung Ultra ዘመናዊ ስልክ — በ180 ብር ብቻ ይጫረቱ።",
+        image: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=80",
+        endTime: "2026-12-15T23:59:59"
+      },
+      {
+        name: "Samsung A07",
+        price: "65 ብር",
+        description: "128GB Storage, 6GB RAM — በጣም ንጹህ እና አዲስ።",
+        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80",
+        endTime: "2026-12-12T23:59:59"
+      }
+    ];
+
+    let activeModalIndex = null;
+
+    function getTimeLeft(endTimeStr) {
+      const diff = new Date(endTimeStr).getTime() - new Date().getTime();
+      if (diff <= 0) return { expired: true, text: "ጨረታው ተጠናቋል" };
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      return {
+        expired: false,
+        text: `⏳ ${days}ቀን ${hours}ሰ ${mins}ደ ${secs}ሴ`
+      };
+    }
+
+    function renderItems() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const grid = document.getElementById("itemsGrid");
+
+      const filtered = items
+        .map((item, idx) => ({ ...item, originalIndex: idx }))
+        .filter(item => item.name.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-msg">የፈለጉት እቃ አልተገኘም።</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const timer = getTimeLeft(item.endTime);
+        return `
+          <div class="card" onclick="openModal(${item.originalIndex})">
+            <img class="card-img" src="${item.image}" alt="${item.name}" />
+            <div class="card-body">
+              <div class="card-top">
+                <span class="status-badge ${timer.expired ? 'closed' : ''}">
+                  ${timer.expired ? 'Closed' : 'Open for bids'}
+                </span>
+                <span class="countdown-badge" data-endtime="${item.endTime}">${timer.text}</span>
+              </div>
+              <div class="item-title">${item.name}</div>
+              <div class="item-price">${item.price}</div>
+              <button class="card-btn">ዝርዝር ይመልከቱ / ክፍያ ይፈጽሙ</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openModal(index) {
+      activeModalIndex = index;
+      const item = items[index];
+      const timer = getTimeLeft(item.endTime);
+
+      document.getElementById("modalImg").src = item.image;
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalPrice").textContent = item.price;
+      document.getElementById("modalDesc").textContent = item.description || "";
+
+      const statusEl = document.getElementById("modalStatus");
+      statusEl.textContent = timer.expired ? "Closed" : "Open for bids";
+      statusEl.className = `status-badge ${timer.expired ? "closed" : ""}`;
+
+      document.getElementById("modalTimer").textContent = timer.text;
+      document.getElementById("itemModal").classList.add("active");
+    }
+
+    function closeModal(e) {
+      if (e.target.id === "itemModal") forceClose();
+    }
+
+    function forceClose() {
+      activeModalIndex = null;
+      document.getElementById("itemModal").classList.remove("active");
+    }
+
+    function copyText(text, message) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => showToast(message));
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast(message);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    setInterval(() => {
+      document.querySelectorAll(".countdown-badge[data-endtime]").forEach(el => {
+        el.textContent = getTimeLeft(el.getAttribute("data-endtime")).text;
+      });
+      if (activeModalIndex !== null) {
+        document.getElementById("modalTimer").textContent = getTimeLeft(items[activeModalIndex].endTime).text;
+      }
+    }, 1000);
+
+    renderItems();
+  </script>
+</body>
+</html>
